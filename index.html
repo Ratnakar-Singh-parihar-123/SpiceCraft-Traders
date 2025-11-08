@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpiceCraft Traders - Authentic Indian Spices Wholesale in Delhi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #d97706; /* Warm Amber */
+            --secondary-color: #b45309; /* Darker Amber */
+            --accent-color: #dc2626; /* Spice Red */
+            --dark-bg: #92400e; /* Brown */
+            --light-bg: #fef3c7; /* Light Amber */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Top Banner */
+        .top-banner {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-bg));
+            color: white;
+            padding: 12px 0;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 500;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: white !important;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .navbar-brand {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-color) !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-brand span {
+            color: var(--accent-color);
+        }
+
+        .nav-link {
+            color: #333 !important;
+            font-weight: 500;
+            margin: 0 15px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+            transform: translateY(-2px);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: var(--primary-color);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            padding: 80px 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(217,119,6,0.1) 0%, transparent 70%);
+            top: -100px;
+            right: -100px;
+            border-radius: 50%;
+        }
+
+        .hero-slider {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            display: flex;
+            align-items: center;
+            padding: 0 50px;
+            background: white;
+            border-radius: 20px;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+        .hero-content {
+            max-width: 50%;
+            padding-right: 40px;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--dark-bg);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content h1 span {
+            color: var(--accent-color);
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            color: #555;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .btn-quote {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(217,119,6,0.3);
+        }
+
+        .btn-quote:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(217,119,6,0.4);
+        }
+
+        .hero-image {
+            flex: 1;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .hero-image img {
+            max-height: 100%;
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .slider-dot.active {
+            background: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Categories Section */
+        .categories-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--dark-bg);
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title span {
+            color: var(--accent-color);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: var(--primary-color);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .category-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            background: white;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(217,119,6,0.15);
+        }
+
+        .category-icon {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+        }
+
+        .category-card:hover .category-icon {
+            transform: scale(1.05);
+        }
+
+        .category-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .category-card h3 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--dark-bg);
+            margin-bottom: 15px;
+        }
+
+        .category-card p {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .btn-explore {
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 35px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-explore:hover {
+            background: var(--dark-bg);
+            transform: scale(1.05);
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 80px 0;
+            background: var(--light-bg);
+        }
+
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .category-tab {
+            background: white;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-tab.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .category-tab:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(217,119,6,0.2);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.4s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark-bg);
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        .product-description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .btn-add-to-cart {
+            background: var(--accent-color);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-add-to-cart:hover {
+            background: #b91c1c;
+            transform: translateY(-3px);
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .testimonial-card {
+            background: var(--light-bg);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .testimonial-content {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--primary-color);
+        }
+
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h5 {
+            margin: 0;
+            color: var(--dark-bg);
+            font-weight: 600;
+        }
+
+        .author-info p {
+            margin: 0;
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* Seasonal Offers Section */
+        .offers-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--light-bg) 0%, #fef3c7 100%);
+        }
+
+        .offer-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            height: 100%;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .offer-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            z-index: 2;
+        }
+
+        .offer-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .offer-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.4s ease;
+        }
+
+        .offer-card:hover .offer-image img {
+            transform: scale(1.1);
+        }
+
+        .offer-content {
+            padding: 25px;
+        }
+
+        .offer-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark-bg);
+            margin-bottom: 10px;
+        }
+
+        .offer-description {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .offer-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .current-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .original-price {
+            font-size: 16px;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .btn-offer {
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-offer:hover {
+            background: var(--dark-bg);
+            transform: translateY(-3px);
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .about-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+            transition: all 0.4s ease;
+        }
+
+        .about-image:hover {
+            transform: scale(1.02);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 525px;
+            display: block;
+        }
+
+        .about-content h2 {
+            font-size: 38px;
+            font-weight: 700;
+            color: var(--dark-bg);
+            margin-bottom: 20px;
+        }
+
+        .about-content h2 span {
+            color: var(--accent-color);
+        }
+
+        .about-content p {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .stats-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+            padding: 15px;
+            background: var(--light-bg);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .stats-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .stats-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .stats-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark-bg);
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 80px 0;
+            background: var(--light-bg);
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 35px 25px;
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            height: 100%;
+            background: white;
+        }
+
+        .feature-card:hover {
+            background: white;
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 36px;
+            transition: all 0.4s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: rotateY(360deg);
+        }
+
+        .feature-card h4 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--dark-bg);
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Gallery Section - Updated */
+        .gallery-section {
+            padding: 80px 0px;
+            background: white;
+            overflow: hidden;
+        }
+
+        .gallery-slider {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .gallery-slides {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-slide {
+            display: flex;
+            min-width: 100%;
+            gap: 20px;
+            padding: 20px 10px;
+        }
+
+        .gallery-item {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            padding: 20px 15px 15px;
+            text-align: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            opacity: 1;
+        }
+
+        .gallery-caption h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .gallery-caption p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .gallery-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+
+        .gallery-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .gallery-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        .gallery-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .gallery-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-dot.active {
+            background: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-bg));
+            color: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .btn-cta {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+        }
+
+        .btn-call {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        .btn-call:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.3);
+        }
+
+        .btn-whatsapp {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-whatsapp:hover {
+            background: white;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+       .footer {
+    background: white;
+    color: #d97706;
+    padding: 70px 0 30px;
+    border-top: 3px solid #d97706;
+}
+
+.footer h4 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #b45309;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.footer h4::after {
+    content: '';
+    position: absolute;
+    width: 50px;
+    height: 3px;
+    background: #dc2626;
+    bottom: 0;
+    left: 0;
+    border-radius: 2px;
+}
+
+.footer-brand {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #b45309;
+}
+
+.footer-desc {
+    opacity: 0.9;
+    margin-bottom: 25px;
+    line-height: 1.6;
+    color: #d97706;
+}
+
+.footer-about {
+    margin-bottom: 20px;
+    opacity: 0.9;
+    line-height: 1.6;
+    color: #d97706;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-icon {
+    width: 45px;
+    height: 45px;
+    background: rgba(217, 119, 6, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #d97706;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    font-size: 18px;
+    border: 1px solid rgba(217, 119, 6, 0.2);
+}
+
+.social-icon:hover {
+    background: #d97706;
+    color: white;
+    transform: translateY(-5px);
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: #d97706;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0.9;
+}
+
+.footer-links a i {
+    width: 20px;
+    text-align: center;
+}
+
+.footer-links a:hover {
+    color: #b45309;
+    padding-left: 10px;
+    opacity: 1;
+}
+
+.contact-item {
+    display: flex;
+    align-items: start;
+    gap: 15px;
+    margin-bottom: 20px;
+    color: #d97706;
+    opacity: 0.9;
+}
+
+.contact-item i {
+    color: #b45309;
+    font-size: 20px;
+    margin-top: 3px;
+    width: 20px;
+    text-align: center;
+}
+
+.footer-newsletter {
+    margin-top: 20px;
+}
+
+.newsletter-text {
+    margin-bottom: 15px;
+    opacity: 0.9;
+    color: #d97706;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 8px;
+}
+
+.newsletter-input {
+    flex: 1;
+    padding: 8px 14px;
+    border: 1px solid rgba(217, 119, 6, 0.3);
+    border-radius: 50px;
+    background: white;
+    color: #d97706;
+    outline: none;
+}
+
+.newsletter-input::placeholder {
+    color: rgba(217, 119, 6, 0.6);
+}
+
+.newsletter-input:focus {
+    border-color: #d97706;
+    box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.1);
+}
+
+.btn-newsletter {
+    background: #d97706;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.btn-newsletter:hover {
+    background: #b45309;
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(217, 119, 6, 0.2);
+    text-align: center;
+    opacity: 0.8;
+    font-size: 14px;
+    color: #d97706;
+}
+
+.payment-methods {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.payment-icon {
+    font-size: 28px;
+    color: rgba(217, 119, 6, 0.7);
+    transition: all 0.3s ease;
+}
+
+.payment-icon:hover {
+    color: #d97706;
+    transform: translateY(-3px);
+}
+
+/* Responsive Footer */
+@media (max-width: 768px) {
+    .footer {
+        padding: 50px 0 20px;
+    }
+    
+    .footer-brand {
+        font-size: 24px;
+    }
+    
+    .footer h4 {
+        font-size: 20px;
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+    
+    .newsletter-form {
+        flex-direction: column;
+    }
+    
+    .payment-methods {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 576px) {
+    .footer {
+        text-align: center;
+    }
+    
+    .footer h4::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    
+    .footer-links a:hover {
+        padding-left: 5px;
+    }
+    
+    .contact-item {
+        justify-content: center;
+        text-align: center;
+    }
+}
+        /* Responsive */
+        @media (max-width: 768px) {
+            /* Hero Section Mobile Fixes */
+            .hero-slider {
+                height: auto;
+                min-height: 650px;
+            }
+            
+            .hero-slide {
+                flex-direction: column;
+                padding: 30px 20px;
+                text-align: center;
+                height: auto;
+                min-height: 650px;
+            }
+            
+            .hero-content {
+                max-width: 100%;
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+            
+            .hero-content h1 {
+                font-size: 32px;
+            }
+
+            .hero-content p {
+                font-size: 16px;
+                margin-bottom: 20px;
+            }
+
+            .hero-image {
+                padding: 10px;
+            }
+
+            .hero-image img {
+                max-height: 250px;
+            }
+
+            /* Testimonials Mobile Fixes */
+            .testimonials-section .row {
+                gap: 20px;
+            }
+            
+            .testimonial-card {
+                margin: 0;
+            }
+
+            /* Section Title */
+            .section-title {
+                font-size: 32px;
+            }
+
+            .about-content h2 {
+                font-size: 28px;
+            }
+
+            .cta-section h2 {
+                font-size: 28px;
+            }
+
+            .btn-cta {
+                display: block;
+                width: 100%;
+                margin: 10px 0;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            /* Gallery Mobile Fixes */
+            .gallery-slide {
+                gap: 15px;
+                padding: 0 5px;
+            }
+            
+            .gallery-item {
+                min-width: calc(100% - 10px);
+            }
+            
+            .gallery-item img {
+                height: 200px;
+            }
+            
+            .gallery-btn {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .gallery-caption {
+                opacity: 1;
+                padding: 15px 10px 10px;
+            }
+            
+            .gallery-caption h4 {
+                font-size: 16px;
+            }
+            
+            .gallery-caption p {
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-slide {
+                padding: 20px 15px;
+            }
+            
+            .hero-content h1 {
+                font-size: 28px;
+            }
+            
+            .testimonial-author {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            
+            .gallery-slide {
+                gap: 10px;
+            }
+            
+            .gallery-item img {
+                height: 180px;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-banner">
+        <i class="fas fa-pepper-hot"></i> Premium Wholesale Supplier of Authentic Indian Spices
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-mortar-pestle"></i> SpiceCraft <span>Traders</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#products">Our Spices</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#offers">Seasonal Offers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="hero-slider">
+                <div class="hero-slide active">
+                    <div class="hero-content">
+                        <h1>Authentic Indian <span>Spices</span></h1>
+                        <p>Premium quality spices sourced directly from farms across India. We provide wholesale spices to restaurants, retailers, and food manufacturers.</p>
+                        <button class="btn-quote" onclick="scrollToContact()">
+                            <i class="fas fa-phone"></i> Get a Quote
+                        </button>
+                    </div>
+                    <div class="hero-image">
+                        <img src="https://tandoorofindia.com/wp-content/uploads/2017/06/spices.jpg?w=600" alt="Indian Spices">
+                    </div>
+                </div>
+                
+                <div class="hero-slide">
+                    <div class="hero-content">
+                        <h1>Turmeric & <span>Spice Blends</span></h1>
+                        <p>Pure turmeric powder and expertly crafted spice blends for authentic Indian cuisine. Perfect for restaurants and food businesses.</p>
+                        <button class="btn-quote" onclick="scrollToContact()">
+                            <i class="fas fa-phone"></i> Get a Quote
+                        </button>
+                    </div>
+                    <div class="hero-image">
+                        <img src="https://i.cdn.newsbytesapp.com/images/28726761722909161.jpg?w=600" alt="Turmeric and Spices">
+                    </div>
+                </div>
+                
+                <div class="hero-slide">
+                    <div class="hero-content">
+                        <h1>Whole Spices <span>Provider</span></h1>
+                        <p>High-quality whole spices including cardamom, cinnamon, cloves, and more. Freshly packed for maximum flavor retention.</p>
+                        <button class="btn-quote" onclick="scrollToContact()">
+                            <i class="fas fa-phone"></i> Get a Quote
+                        </button>
+                    </div>
+                    <div class="hero-image">
+                        <img src="https://www.naf.in/assets/images/mixedwholebanner.jpg?w=600" alt="Whole Spices">
+                    </div>
+                </div>
+                
+                <div class="slider-dots">
+                    <div class="slider-dot active" data-slide="0"></div>
+                    <div class="slider-dot" data-slide="1"></div>
+                    <div class="slider-dot" data-slide="2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories-section">
+        <div class="container">
+            <h2 class="section-title">Our Premium <span>Spice Categories</span></h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <img src="https://tiimg.tistatic.com/fp/1/001/271/indian-ground-spices-244.jpg?w=400" alt="Ground Spices">
+                        </div>
+                        <h3>Ground Spices</h3>
+                        <p>Finely ground spices including turmeric, red chili, coriander, and cumin powders for consistent flavor.</p>
+                        <button class="btn-explore" onclick="scrollToProducts()">
+                            <i class="fas fa-arrow-right"></i> Explore
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <img src="https://www.ceepeespices.in/wp-content/uploads/2020/12/blog-4.jpg" alt="Whole Spices">
+                        </div>
+                        <h3>Whole Spices</h3>
+                        <p>Premium whole spices like cardamom, cinnamon, cloves, and bay leaves for maximum freshness.</p>
+                        <button class="btn-explore" onclick="scrollToProducts()">
+                            <i class="fas fa-arrow-right"></i> Explore
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <img src="https://images.squarespace-cdn.com/content/v1/612d4825ee7c3b7ba3e215b7/1630665420474-8HGEPHYG2ZQQ6KE79EA8/shutterstock_544923805.png" alt="Spice Blends">
+                        </div>
+                        <h3>Spice Blends</h3>
+                        <p>Expertly crafted masala blends including garam masala, curry powder, and biryani masala.</p>
+                        <button class="btn-explore" onclick="scrollToProducts()">
+                            <i class="fas fa-arrow-right"></i> Explore
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="products-section">
+        <div class="container">
+            <h2 class="section-title">Our Premium <span>Spices</span></h2>
+            
+            <div class="category-tabs">
+                <button class="category-tab active" data-category="all">All Spices</button>
+                <button class="category-tab" data-category="ground">Ground Spices</button>
+                <button class="category-tab" data-category="whole">Whole Spices</button>
+                <button class="category-tab" data-category="blends">Spice Blends</button>
+            </div>
+            
+            <div class="products-grid">
+                <div class="product-card" data-category="ground">
+                    <div class="product-image">
+                        <img src="https://www.shriradhespices.in/storage/sliders/ehl-passugg-blog-kurkuma-titelbild-001.jpg" alt="Turmeric Powder">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-name">Turmeric Powder</h4>
+                        <div class="product-price">₹180 / kg</div>
+                        <p class="product-description">Pure, aromatic turmeric powder with high curcumin content. Perfect for curries and health benefits.</p>
+                        <button class="btn-add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="ground">
+                    <div class="product-image">
+                        <img src="https://daivikorganic.com/cdn/shop/products/4_0f1941a3-38b4-4c7a-9ecd-8642c294451d.png?v=1670412971" alt="Red Chili Powder">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-name">Red Chili Powder</h4>
+                        <div class="product-price">₹220 / kg</div>
+                        <p class="product-description">Fiery red chili powder made from premium quality dried chilies. Adds heat and color to dishes.</p>
+                        <button class="btn-add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="ground">
+                    <div class="product-image">
+                        <img src="https://m.media-amazon.com/images/I/612B6Sn2AwL._AC_UF350,350_QL80_.jpg" alt="Coriander Powder">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-name">Coriander Powder</h4>
+                        <div class="product-price">₹160 / kg</div>
+                        <p class="product-description">Freshly ground coriander seeds with aromatic flavor. Essential for Indian curries and marinades.</p>
+                        <button class="btn-add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="whole">
+                    <div class="product-image">
+                        <img src="https://tiimg.tistatic.com/fp/1/006/598/healthy-natural-cardamom-pods-557.jpg" alt="Cardamom">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-name">Cardamom Pods</h4>
+                        <div class="product-price">₹1200 / kg</div>
+                        <p class="product-description">Premium green cardamom pods with intense aroma. Perfect for biryanis and desserts.</p>
+                        <button class="btn-add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="whole">
+                    <div class="product-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQK6YBNpk5m1f05U1iha0s2JB_UQRloTXNPPw&s" alt="Cinnamon Sticks">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-name">Cinnamon Sticks</h4>
+                        <div class="product-price">₹450 / kg</div>
+                        <p class="product-description">Fragrant cinnamon sticks from Kerala. Adds warmth to both sweet and savory dishes.</p>
+                        <button class="btn-add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="whole">
+                    <div class="product-image">
+                        <img src="https://www.spicejungle.com/wp/files/2016/10/where-does-black-pepper-come-from.jpg" alt="Black Pepper">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-name">Black Pepper</h4>
+                        <div class="product-price">₹380 / kg</div>
+                        <p class="product-description">Premium Malabar black pepper with bold flavor and aroma. The king of spices.</p>
+                        <button class="btn-add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="blends">
+                    <div class="product-image">
+                        <img src="https://spiceeats.com/wp-content/uploads/2020/07/Garam-Masala.jpg" alt="Garam Masala">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-name">Garam Masala</h4>
+                        <div class="product-price">₹320 / kg</div>
+                        <p class="product-description">Traditional North Indian garam masala blend with 12 aromatic spices. Perfect for curries.</p>
+                        <button class="btn-add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="blends">
+                    <div class="product-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3TBsy658EfUBFixn6ytPuiAFei2SE8Ti5bg&s" alt="Biryani Masala">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-name">Biryani Masala</h4>
+                        <div class="product-price">₹280 / kg</div>
+                        <p class="product-description">Special blend for authentic biryani preparation. Enhances flavor of rice and meat dishes.</p>
+                        <button class="btn-add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="blends">
+                    <div class="product-image">
+                        <img src="https://www.jamoona.com/cdn/shop/files/National-100g-Chat-Masala-9017823.png?v=1753221264" alt="Chaat Masala">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-name">Chaat Masala</h4>
+                        <div class="product-price">₹240 / kg</div>
+                        <p class="product-description">Tangy spice blend with amchoor and black salt. Perfect for snacks, salads, and fruit.</p>
+                        <button class="btn-add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title">What Our <span>Clients Say</span></h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "SpiceCraft Traders has been our primary spice supplier for over 5 years. Their consistent quality and authentic flavors have elevated our restaurant's dishes significantly."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client">
+                            </div>
+                            <div class="author-info">
+                                <h5>Rajesh Kumar</h5>
+                                <p>Owner, Spice Garden Restaurant</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "The purity and aroma of spices from SpiceCraft Traders are unmatched. Our customers appreciate the authentic taste in our ready-to-eat products."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Client">
+                            </div>
+                            <div class="author-info">
+                                <h5>Priya Sharma</h5>
+                                <p>CEO, Taste of India Foods</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "As a hotel chain, we need reliable suppliers who understand our volume requirements. SpiceCraft Traders has never let us down in 7 years of partnership."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="Client">
+                            </div>
+                            <div class="author-info">
+                                <h5>Anil Gupta</h5>
+                                <p>Procurement Head, Grand Hotels</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="offers" class="offers-section">
+        <div class="container">
+            <h2 class="section-title">Seasonal <span>Special Offers</span></h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="offer-card">
+                        <div class="offer-badge">20% OFF</div>
+                        <div class="offer-image">
+                            <img src="https://www.greendna.in/cdn/shop/files/turmeric-1-1030x687_1030x.jpg?v=1714732257" alt="Turmeric Powder">
+                        </div>
+                        <div class="offer-content">
+                            <h4 class="offer-title">Premium Turmeric Powder</h4>
+                            <p class="offer-description">High-curcumin turmeric from Kerala. Limited seasonal stock with special pricing.</p>
+                            <div class="offer-price">
+                                <span class="current-price">₹144 / kg</span>
+                                <span class="original-price">₹180 / kg</span>
+                            </div>
+                            <button class="btn-offer">Grab This Offer</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="offer-card">
+                        <div class="offer-badge">15% OFF</div>
+                        <div class="offer-image">
+                            <img src="https://masalaboxco.com/cdn/shop/files/dailycombo.png?v=1702903814" alt="Spice Combo">
+                        </div>
+                        <div class="offer-content">
+                            <h4 class="offer-title">Kitchen Starter Pack</h4>
+                            <p class="offer-description">Essential spices pack including turmeric, chili, coriander, and cumin powders.</p>
+                            <div class="offer-price">
+                                <span class="current-price">₹680 / 5kg</span>
+                                <span class="original-price">₹800 / 5kg</span>
+                            </div>
+                            <button class="btn-offer">Grab This Offer</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="offer-card">
+                        <div class="offer-badge">BULK DEAL</div>
+                        <div class="offer-image">
+                            <img src="https://availeverything.com/public/uploads/all/gQ8kUQGX87pQb47PEIoZHi6Ar8p4ZHXjWK90wgNi.webp" alt="Masala Blends">
+                        </div>
+                        <div class="offer-content">
+                            <h4 class="offer-title">Masala Blends Combo</h4>
+                            <p class="offer-description">Garam masala, biryani masala, and chaat masala combo. Order 10kg+ for special pricing.</p>
+                            <div class="offer-price">
+                                <span class="current-price">₹750 / 3kg</span>
+                                <span class="original-price">₹840 / 3kg</span>
+                            </div>
+                            <button class="btn-offer">Grab This Offer</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <div class="about-image">
+                        <img src="https://andspicesonline.com/img/bg1.jpg" alt="SpiceCraft Traders Store">
+                    </div>
+                </div>
+                <div class="col-lg-6 about-content">
+                    <h2>About SpiceCraft Traders – Delhi's <span>Authentic Spice Supplier</span></h2>
+                    <p>With over a decade of experience in the spice trade, SpiceCraft Traders has established itself as Delhi's most trusted wholesale supplier of authentic Indian spices. We source directly from farms across Kerala, Karnataka, Tamil Nadu, and other spice-growing regions to ensure maximum freshness and purity.</p>
+                    
+                    <div class="stats-item">
+                        <div class="stats-icon"><i class="fas fa-calendar-check"></i></div>
+                        <div class="stats-text">12+ Years in Business</div>
+                    </div>
+                    <div class="stats-item">
+                        <div class="stats-icon"><i class="fas fa-truck"></i></div>
+                        <div class="stats-text">Daily Deliveries Across Delhi</div>
+                    </div>
+                    <div class="stats-item">
+                        <div class="stats-icon"><i class="fas fa-users"></i></div>
+                        <div class="stats-text">Serving 300+ Clients</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title">Why Choose <span>SpiceCraft Traders?</span></h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-boxes"></i></div>
+                        <h4>Bulk Supply Experts</h4>
+                        <p>Specialized in large-volume spice supply for restaurants, food manufacturers, and exporters.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-pepper-hot"></i></div>
+                        <h4>Authenticity Guaranteed</h4>
+                        <p>Only premium quality spices — sourced directly from farms, ensuring purity and authentic flavor.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-shipping-fast"></i></div>
+                        <h4>Daily Delivery in Delhi</h4>
+                        <p>Fast and reliable delivery across Delhi NCR with flexible logistics support.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-tags"></i></div>
+                        <h4>Competitive Wholesale Pricing</h4>
+                        <p>Transparent rates and consistent availability for all spice categories.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-handshake"></i></div>
+                        <h4>Trusted by 300+ Businesses</h4>
+                        <p>Long-term partnerships with restaurants, hotels, and food manufacturers.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-seedling"></i></div>
+                        <h4>Wide Product Range</h4>
+                        <p>From single-origin spices to custom blends — all under one roof.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery-section">
+        <div class="container">
+            <h2 class="section-title">Our Premium <span>Spice Collection</span></h2>
+            <div class="gallery-slider">
+                <div class="gallery-slides">
+                    <div class="gallery-slide">
+                        <div class="gallery-item">
+                            <img src="https://www.naf.in/assets/images/groundbanner.jpg" alt="Ground Spices">
+                            <div class="gallery-caption">
+                                <h4>Ground Spices</h4>
+                                <p>Finely Powdered for Perfect Flavor</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://tiimg.tistatic.com/fp/1/004/339/whole-spices-697.jpg" alt="Whole Spices">
+                            <div class="gallery-caption">
+                                <h4>Whole Spices</h4>
+                                <p>Premium Quality with Maximum Aroma</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://www.farmersalmanac.com/wp-content/uploads/2020/11/Make-Own-Seasonings-Spices-Recipes-A191057762-1184x630.jpg" alt="Spice Blends">
+                            <div class="gallery-caption">
+                                <h4>Spice Blends</h4>
+                                <p>Expertly Crafted Masala Mixes</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://www.spicesindia.net/assets/build/images/indias-red-chilli-export-surge.jpg" alt="Red Chilies">
+                            <div class="gallery-caption">
+                                <h4>Red Chilies</h4>
+                                <p>Fiery & Flavorful</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-slide">
+                        <div class="gallery-item">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYSuKrOzweEKz8XCEhOA2E6V5SvKy42XVrYw&s" alt="Coriander Seeds">
+                            <div class="gallery-caption">
+                                <h4>Coriander Seeds</h4>
+                                <p>Aromatic & Fresh</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://vibrantliving.in/cdn/shop/files/DriedRawTurmeric.png?v=1731060007&width=2048" alt="Turmeric Roots">
+                            <div class="gallery-caption">
+                                <h4>Turmeric Roots</h4>
+                                <p>Natural & Pure</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://www.health.com/thmb/_XcpVY7fqQFTrmv4PoxFqy1iQic=/2129x0/filters:no_upscale():max_bytes(150000):strip_icc()/TypesOfCinnamon-a19795a82bc5432c84a8fa57f480533b.jpg" alt="Cinnamon">
+                            <div class="gallery-caption">
+                                <h4>Cinnamon Sticks</h4>
+                                <p>Warm & Fragrant</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://5.imimg.com/data5/SELLER/Default/2023/7/330058355/ZV/KG/OK/13387075/product-jpeg-500x500.jpeg" alt="Spice Packaging">
+                            <div class="gallery-caption">
+                                <h4>Quality Packaging</h4>
+                                <p>Freshness Preserved</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-slide">
+                        <div class="gallery-item">
+                            <img src="https://akm-img-a-in.tosshub.com/sites/rd/resources/202006/blackpepper_1591428421_1200x675.png" alt="Black Pepper">
+                            <div class="gallery-caption">
+                                <h4>Black Pepper</h4>
+                                <p>King of Spices</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMUc4LPVbbc0hxPRKqNIwtLoxUhYlzNUdo8A&s" alt="Cumin Seeds">
+                            <div class="gallery-caption">
+                                <h4>Cumin Seeds</h4>
+                                <p>Earthy & Aromatic</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://sharmaglobletrade.com/wp-content/uploads/2024/08/Mustard-Seeds.jpg" alt="Mustard Seeds">
+                            <div class="gallery-caption">
+                                <h4>Mustard Seeds</h4>
+                                <p>Pungent & Flavorful</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://sc02.alicdn.com/kf/H624d518f5bec4dcabc42ddf16a24cd7c1.png" alt="Cardamom Pods">
+                            <div class="gallery-caption">
+                                <h4>Cardamom Pods</h4>
+                                <p>Queen of Spices</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-nav">
+                    <div class="gallery-btn prev-gallery">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                    <div class="gallery-btn next-gallery">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+                
+                <div class="gallery-dots">
+                    <div class="gallery-dot active" data-slide="0"></div>
+                    <div class="gallery-dot" data-slide="1"></div>
+                    <div class="gallery-dot" data-slide="2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="cta-section">
+        <div class="container">
+            <h2>Delhi's Trusted Wholesale Spice Supplier – Authentic, On-Time, Affordable.</h2>
+            <p>We serve restaurants, food manufacturers, retailers & exporters with timely bulk delivery across Delhi NCR.</p>
+            <div class="cta-buttons">
+                <button class="btn-cta btn-call" onclick="makeCall()">
+                    <i class="fas fa-phone"></i> Call Now
+                </button>
+                <button class="btn-cta btn-whatsapp" onclick="openWhatsApp()">
+                    <i class="fab fa-whatsapp"></i> WhatsApp Us
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h4 class="footer-brand"><i class="fas fa-mortar-pestle"></i> SpiceCraft Traders</h4>
+                    <p class="footer-about">Delhi's premier wholesale supplier of authentic Indian spices, serving businesses across Delhi NCR with premium quality spices since 2010.</p>
+                    <p class="footer-desc">Your trusted partner for authentic, high-quality spices delivered directly to your business.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#products"><i class="fas fa-pepper-hot"></i> Our Spices</a></li>
+                        <li><a href="#testimonials"><i class="fas fa-comments"></i> Testimonials</a></li>
+                        <li><a href="#offers"><i class="fas fa-tags"></i> Seasonal Offers</a></li>
+                        <li><a href="#about"><i class="fas fa-info-circle"></i> About Us</a></li>
+                        <li><a href="#contact"><i class="fas fa-phone"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4>Contact Info</h4>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Phone:</strong><br>
+                            +91 81488 93530
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>Email:</strong><br>
+                            spicecrafttraders@gmail.com
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Location:</strong><br>
+                            D-1382, Block D, New Sabzi Mandi, Azadpur, Delhi, 110033
+                        </div>
+                    </div>
+                 
+                </div>
+                <div class="col-lg-3">
+                    <h4>Spice Newsletter</h4>
+                    <p class="newsletter-text">Subscribe to our newsletter for seasonal offers, new spice blends, and wholesale pricing information.</p>
+                    <div class="footer-newsletter">
+                        <div class="newsletter-form">
+                            <input type="email" class="newsletter-input" placeholder="Your email address">
+                            <button class="btn-newsletter">Send</button>
+                        </div>
+                    </div>
+                    <div class="payment-methods">
+                        <i class="fab fa-cc-visa payment-icon"></i>
+                        <i class="fab fa-cc-mastercard payment-icon"></i>
+                        <i class="fab fa-cc-paypal payment-icon"></i>
+                        <i class="fab fa-cc-amazon-pay payment-icon"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 SpiceCraft Traders. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Hero Slider Functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        const totalSlides = slides.length;
+        let slideInterval;
+
+        function showSlide(index) {
+            // Hide all slides
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            // Show the current slide
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+            
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            let next = currentSlide + 1;
+            if (next >= totalSlides) next = 0;
+            showSlide(next);
+        }
+
+        function startSlider() {
+            slideInterval = setInterval(nextSlide, 5000); // Change slide every 5 seconds
+        }
+
+        function stopSlider() {
+            clearInterval(slideInterval);
+        }
+
+        // Initialize hero slider
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set up dot clicks
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    showSlide(index);
+                    stopSlider();
+                    startSlider();
+                });
+            });
+            
+            // Pause slider on hover
+            const slider = document.querySelector('.hero-slider');
+            slider.addEventListener('mouseenter', stopSlider);
+            slider.addEventListener('mouseleave', startSlider);
+            
+            // Start the slider
+            startSlider();
+        });
+
+        // Gallery Slider Functionality
+        let currentGallerySlide = 0;
+        const gallerySlides = document.querySelector('.gallery-slides');
+        const galleryDots = document.querySelectorAll('.gallery-dot');
+        const totalGallerySlides = document.querySelectorAll('.gallery-slide').length;
+        let galleryInterval;
+
+        function showGallerySlide(index) {
+            // Update slide position
+            gallerySlides.style.transform = `translateX(-${index * 100}%)`;
+            
+            // Update active dot
+            galleryDots.forEach(dot => dot.classList.remove('active'));
+            galleryDots[index].classList.add('active');
+            
+            currentGallerySlide = index;
+        }
+
+        function nextGallerySlide() {
+            let next = currentGallerySlide + 1;
+            if (next >= totalGallerySlides) next = 0;
+            showGallerySlide(next);
+        }
+
+        function prevGallerySlide() {
+            let prev = currentGallerySlide - 1;
+            if (prev < 0) prev = totalGallerySlides - 1;
+            showGallerySlide(prev);
+        }
+
+        function startGallerySlider() {
+            galleryInterval = setInterval(nextGallerySlide, 4000); // Change slide every 4 seconds
+        }
+
+        function stopGallerySlider() {
+            clearInterval(galleryInterval);
+        }
+
+        // Initialize gallery slider
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set up navigation buttons
+            document.querySelector('.next-gallery').addEventListener('click', nextGallerySlide);
+            document.querySelector('.prev-gallery').addEventListener('click', prevGallerySlide);
+            
+            // Set up dots
+            galleryDots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    showGallerySlide(index);
+                    stopGallerySlider();
+                    startGallerySlider();
+                });
+            });
+            
+            // Pause slider on hover
+            const gallerySlider = document.querySelector('.gallery-slider');
+            gallerySlider.addEventListener('mouseenter', stopGallerySlider);
+            gallerySlider.addEventListener('mouseleave', startGallerySlider);
+            
+            // Start the slider
+            startGallerySlider();
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll to contact
+        function scrollToContact() {
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Smooth scroll to products
+        function scrollToProducts() {
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Call function
+        function makeCall() {
+            window.location.href = 'tel:+918148893530';
+        }
+
+        // WhatsApp function
+        function openWhatsApp() {
+            window.open('https://wa.me/918148893530?text=Hi, I would like to inquire about your wholesale spices.', '_blank');
+        }
+
+        // Product category filtering
+        document.querySelectorAll('.category-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Update active tab
+                document.querySelectorAll('.category-tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Filter products
+                const category = this.getAttribute('data-category');
+                const products = document.querySelectorAll('.product-card');
+                
+                products.forEach(product => {
+                    if (category === 'all' || product.getAttribute('data-category') === category) {
+                        product.style.display = 'block';
+                    } else {
+                        product.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and sections
+        document.querySelectorAll('.category-card, .feature-card, .about-image, .stats-item, .product-card, .gallery-item, .testimonial-card, .offer-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // Close mobile menu if open
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse.classList.contains('show')) {
+                        bootstrap.Collapse.getInstance(navbarCollapse).hide();
+                    }
+                }
+            });
+        });
+
+        // Add loading animation
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s ease';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
